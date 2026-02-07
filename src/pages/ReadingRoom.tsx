@@ -1039,24 +1039,24 @@ const ReadingRoom = () => {
     <div className="h-screen flex flex-col bg-background-soft">
       {/* Header */}
       <header className="bg-background border-b border-border shrink-0">
-        <div className="container mx-auto px-6">
+        <div className="container mx-auto px-3 sm:px-6">
           <div className="flex items-center justify-between h-14">
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2 sm:gap-4 min-w-0 flex-1">
               <Link 
                 to="/dashboard" 
-                className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
+                className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors shrink-0"
               >
                 <ArrowLeft className="w-5 h-5" />
               </Link>
-              <div>
-                <h1 className="font-serif text-lg font-medium text-foreground">{room.name}</h1>
+              <div className="min-w-0">
+                <h1 className="font-serif text-base sm:text-lg font-medium text-foreground truncate">{room.name}</h1>
                 {room.pdf_name && (
-                  <p className="text-xs text-muted-foreground">{room.pdf_name}</p>
+                  <p className="text-xs text-muted-foreground truncate max-w-[120px] sm:max-w-none">{room.pdf_name}</p>
                 )}
               </div>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-1 sm:gap-3 shrink-0">
               {/* Presenter indicator */}
               <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary text-sm">
                 <div className={`w-2 h-2 rounded-full ${isPresenter ? "bg-primary animate-pulse-soft" : "bg-muted-foreground"}`} />
@@ -1066,9 +1066,12 @@ const ReadingRoom = () => {
               </div>
 
               {/* Invite code */}
-              <Button variant="outline" size="sm" onClick={copyInviteCode}>
+              <Button variant="outline" size="sm" onClick={copyInviteCode} className="hidden sm:flex">
                 {copied ? <Check className="w-4 h-4 mr-2" /> : <Copy className="w-4 h-4 mr-2" />}
                 {room.invite_code}
+              </Button>
+              <Button variant="outline" size="icon" onClick={copyInviteCode} className="sm:hidden" title={room.invite_code}>
+                {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
               </Button>
 
               {/* Members */}
@@ -1236,19 +1239,20 @@ const ReadingRoom = () => {
               </Document>
 
               {/* Page and Zoom controls */}
-              <div className="flex items-center gap-2 mt-6 p-2 rounded-full bg-background border border-border shadow-card">
+              <div className="flex flex-wrap items-center justify-center gap-2 mt-6 p-2 rounded-2xl sm:rounded-full bg-background border border-border shadow-card">
                 {/* Zoom controls */}
-                <div className="flex items-center gap-1 pr-2 border-r border-border">
+                <div className="flex items-center gap-1 px-2 sm:pr-2 sm:border-r border-border">
                   <Button
                     variant="ghost"
                     size="icon"
                     onClick={zoomOut}
                     disabled={zoomLevel <= ZOOM_MIN}
                     title="Zoom out (-)"
+                    className="h-8 w-8 sm:h-9 sm:w-9"
                   >
                     <ZoomOut className="w-4 h-4" />
                   </Button>
-                  <span className="text-xs text-muted-foreground min-w-[45px] text-center">
+                  <span className="text-xs text-muted-foreground min-w-[40px] text-center hidden sm:inline">
                     {Math.round(zoomLevel * 100)}%
                   </span>
                   <Button
@@ -1257,6 +1261,7 @@ const ReadingRoom = () => {
                     onClick={zoomIn}
                     disabled={zoomLevel >= ZOOM_MAX}
                     title="Zoom in (+)"
+                    className="h-8 w-8 sm:h-9 sm:w-9"
                   >
                     <ZoomIn className="w-4 h-4" />
                   </Button>
@@ -1265,33 +1270,38 @@ const ReadingRoom = () => {
                     size="icon"
                     onClick={resetZoom}
                     title="Reset zoom (0)"
+                    className="h-8 w-8 sm:h-9 sm:w-9"
                   >
                     <RotateCcw className="w-4 h-4" />
                   </Button>
                 </div>
 
                 {/* Page navigation */}
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={() => changePage(currentPage - 1)}
-                  disabled={currentPage <= 1 || !isPresenter}
-                  title="Previous page (←)"
-                >
-                  <ChevronLeft className="w-5 h-5" />
-                </Button>
-                <span className="text-sm text-muted-foreground min-w-[80px] text-center">
-                  Page {currentPage} of {numPages || "..."}
-                </span>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={() => changePage(currentPage + 1)}
-                  disabled={(numPages !== null && currentPage >= numPages) || !isPresenter}
-                  title="Next page (→)"
-                >
-                  <ChevronRight className="w-5 h-5" />
-                </Button>
+                <div className="flex items-center gap-1">
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => changePage(currentPage - 1)}
+                    disabled={currentPage <= 1 || !isPresenter}
+                    title="Previous page (←)"
+                    className="h-8 w-8 sm:h-9 sm:w-9"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </Button>
+                  <span className="text-xs sm:text-sm text-muted-foreground min-w-[60px] sm:min-w-[80px] text-center">
+                    {currentPage}/{numPages || "..."}
+                  </span>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => changePage(currentPage + 1)}
+                    disabled={(numPages !== null && currentPage >= numPages) || !isPresenter}
+                    title="Next page (→)"
+                    className="h-8 w-8 sm:h-9 sm:w-9"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </Button>
+                </div>
               </div>
             </div>
           ) : (
@@ -1313,7 +1323,7 @@ const ReadingRoom = () => {
 
         {/* Members sidebar */}
         {membersOpen && (
-          <div className="w-80 border-l border-border bg-background flex flex-col">
+          <div className="fixed inset-0 z-50 md:static md:inset-auto md:z-auto w-full md:w-80 border-l border-border bg-background flex flex-col">
             <div className="p-4 border-b border-border flex items-center justify-between">
               <div>
                 <h2 className="font-medium text-foreground">Members</h2>
@@ -1400,7 +1410,7 @@ const ReadingRoom = () => {
 
         {/* Annotations sidebar */}
         {annotationsOpen && (
-          <div className="w-80 border-l border-border bg-background flex flex-col">
+          <div className="fixed inset-0 z-50 md:static md:inset-auto md:z-auto w-full md:w-80 border-l border-border bg-background flex flex-col">
             <div className="p-4 border-b border-border flex items-center justify-between">
               <div>
                 <h2 className="font-medium text-foreground">Page Notes</h2>
@@ -1493,7 +1503,7 @@ const ReadingRoom = () => {
 
         {/* Chat sidebar */}
         {chatOpen && (
-          <div className="w-80 border-l border-border bg-background flex flex-col">
+          <div className="fixed inset-0 z-50 md:static md:inset-auto md:z-auto w-full md:w-80 border-l border-border bg-background flex flex-col">
             <div className="p-4 border-b border-border flex items-center justify-between">
               <h2 className="font-medium text-foreground">Chat</h2>
               <Button variant="ghost" size="icon" onClick={() => setChatOpen(false)}>

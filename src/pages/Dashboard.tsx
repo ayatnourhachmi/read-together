@@ -263,24 +263,24 @@ const Dashboard = () => {
     <div className="min-h-screen bg-background-soft">
       {/* Header */}
       <header className="bg-background border-b border-border sticky top-0 z-50">
-        <div className="container max-w-6xl mx-auto px-6">
-          <div className="flex items-center justify-between h-16">
+        <div className="container max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="flex items-center justify-between h-14 sm:h-16">
             <Link to="/" className="flex items-center gap-2">
-              <div className="w-9 h-9 rounded-lg bg-primary flex items-center justify-center">
-                <BookOpen className="w-5 h-5 text-primary-foreground" />
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-primary flex items-center justify-center">
+                <BookOpen className="w-4 h-4 sm:w-5 sm:h-5 text-primary-foreground" />
               </div>
-              <span className="font-serif text-xl font-semibold text-foreground">
+              <span className="font-serif text-lg sm:text-xl font-semibold text-foreground">
                 ReadTogether
               </span>
             </Link>
 
-            <div className="flex items-center gap-4">
-              <span className="text-sm text-muted-foreground hidden sm:block">
+            <div className="flex items-center gap-2 sm:gap-4">
+              <span className="text-xs sm:text-sm text-muted-foreground hidden sm:block truncate max-w-[200px]">
                 {user?.email}
               </span>
-              <Button variant="ghost" size="sm" onClick={handleSignOut}>
-                <LogOut className="w-4 h-4 mr-2" />
-                Sign Out
+              <Button variant="ghost" size="sm" onClick={handleSignOut} className="text-xs sm:text-sm">
+                <LogOut className="w-4 h-4 sm:mr-2" />
+                <span className="hidden sm:inline">Sign Out</span>
               </Button>
             </div>
           </div>
@@ -288,45 +288,45 @@ const Dashboard = () => {
       </header>
 
       {/* Main content */}
-      <main className="container max-w-6xl mx-auto px-6 py-10">
+      <main className="container max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
         {/* Welcome section */}
-        <div className="mb-10">
-          <h1 className="font-serif text-3xl font-semibold text-foreground mb-2">
+        <div className="mb-6 sm:mb-10">
+          <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-foreground mb-2">
             Your Reading Rooms
           </h1>
-          <p className="text-muted-foreground">
+          <p className="text-sm sm:text-base text-muted-foreground">
             Create a new room or continue reading with your group.
           </p>
         </div>
 
         {/* Actions */}
-        <div className="grid md:grid-cols-2 gap-6 mb-10">
+        <div className="grid sm:grid-cols-2 gap-4 sm:gap-6 mb-6 sm:mb-10">
           {/* Create Room Card */}
-          <Link to="/room/create" className="card-premium p-6 flex items-center gap-4 group">
-            <div className="w-14 h-14 rounded-xl bg-primary flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-              <Plus className="w-7 h-7 text-primary-foreground" />
+          <Link to="/room/create" className="card-premium p-4 sm:p-6 flex items-center gap-3 sm:gap-4 group">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-primary flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+              <Plus className="w-6 h-6 sm:w-7 sm:h-7 text-primary-foreground" />
             </div>
             <div>
-              <h3 className="font-serif text-lg font-medium text-foreground mb-1">
+              <h3 className="font-serif text-base sm:text-lg font-medium text-foreground mb-1">
                 Create New Room
               </h3>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-xs sm:text-sm text-muted-foreground">
                 Upload a PDF and invite your group
               </p>
             </div>
           </Link>
 
           {/* Join Room Card */}
-          <div className="card-premium p-6">
-            <div className="flex items-center gap-4 mb-4">
-              <div className="w-14 h-14 rounded-xl bg-secondary flex items-center justify-center shrink-0">
-                <LinkIcon className="w-7 h-7 text-primary" />
+          <div className="card-premium p-4 sm:p-6">
+            <div className="flex items-center gap-3 sm:gap-4 mb-4">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-secondary flex items-center justify-center shrink-0">
+                <LinkIcon className="w-6 h-6 sm:w-7 sm:h-7 text-primary" />
               </div>
               <div>
-                <h3 className="font-serif text-lg font-medium text-foreground mb-1">
+                <h3 className="font-serif text-base sm:text-lg font-medium text-foreground mb-1">
                   Join a Room
                 </h3>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-xs sm:text-sm text-muted-foreground">
                   Enter an invite code to join
                 </p>
               </div>
@@ -340,6 +340,7 @@ const Dashboard = () => {
                   setJoinError(null);
                 }}
                 onKeyDown={(e) => e.key === "Enter" && handleJoinRoom()}
+                className="text-sm sm:text-base"
               />
               <Button onClick={handleJoinRoom} disabled={joiningRoom || !joinCode.trim()}>
                 {joiningRoom ? <Loader2 className="w-4 h-4 animate-spin" /> : "Join"}
@@ -392,7 +393,7 @@ const Dashboard = () => {
             )}
           </div>
         ) : (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {filteredRooms.map((room) => (
               <Link
                 key={room.id}
