@@ -1,79 +1,147 @@
-# Read Together
+<div align="center">
+  <img src="https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=white" alt="React" />
+  <img src="https://img.shields.io/badge/TypeScript-5.6-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Vite-6.0-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
+  <img src="https://img.shields.io/badge/Supabase-Realtime-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase" />
+  <img src="https://img.shields.io/badge/WebRTC-Voice_Chat-333333?style=for-the-badge&logo=webrtc&logoColor=white" alt="WebRTC" />
+</div>
 
-A collaborative reading platform that enables synchronized PDF reading sessions with real-time chat, voice communication, presenter controls, and progress tracking.
+<br/>
 
-## Quick Start (5 minutes)
-
-```bash
-# 1. Clone and install
-git clone https://github.com/ayatnourhachmi/read-together.git
-cd read-together
-npm install
-
-# 2. Set up environment variables (see below)
-cp .env.example .env
-
-# 3. Start development
-npm run dev
-```
-
-Open [http://localhost:8080](http://localhost:8080) in your browser.
+<div align="center">
+  <h1>📖 Read Together</h1>
+  <p><strong>Synchronized PDF Reading for Groups</strong></p>
+  <p>A collaborative reading platform that enables real-time PDF viewing sessions with voice chat, live messaging, and presenter controls.</p>
+</div>
 
 ---
 
-## Table of Contents
+## 🔗 Live Demo
 
-- [Live Demo](#live-demo)
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Environment Setup](#environment-setup)
-- [Database Setup](#database-setup)
-- [Project Structure](#project-structure)
-- [Contributing Guide](#contributing-guide)
-- [Deployment](#deployment)
-- [Troubleshooting](#troubleshooting)
+<div align="center">
+  <a href="https://read-together.vercel.app">
+    <img src="https://img.shields.io/badge/Live_Demo-read--together.vercel.app-8B5CF6?style=for-the-badge" alt="Live Demo" />
+  </a>
+</div>
 
 ---
 
-## Live Demo
+## 🎯 What is Read Together?
 
-🔗 **Production**: [read-together.vercel.app](https://read-together.vercel.app)
+**Read Together** is a real-time collaborative reading platform designed for book clubs, study groups, and teams who want to read PDFs together, no matter where they are.
+
+### The Problem It Solves
+
+Reading together remotely is challenging because:
+- Screen sharing is laggy and one-directional
+- There's no way to annotate or take notes together
+- Communication requires switching between apps
+- No control over who navigates the document
+
+### Our Solution
+
+Read Together provides a dedicated **virtual reading room** where:
+- One presenter controls the page for everyone in sync
+- Built-in voice chat and text messaging
+- Collaborative annotations on specific pages
+- Offline support for cached PDFs
 
 ---
 
-## Features
+## ✨ Key Features
 
 | Feature | Description |
 |---------|-------------|
-| 📄 **PDF Reading** | Upload and view PDFs with zoom controls |
+| 📄 **PDF Reading** | Upload and view PDFs with zoom controls (50%-250%) |
 | 🔄 **Real-time Sync** | Presenter controls page navigation for all users |
 | 💬 **Live Chat** | Real-time messaging within rooms |
-| 🎤 **Voice Chat** | WebRTC-based audio communication |
-| 📝 **Annotations** | Add notes to specific pages |
+| 🎤 **Voice Chat** | WebRTC-based peer-to-peer audio communication |
+| 📝 **Annotations** | Add notes to specific pages, export as text |
 | 📊 **Progress Bar** | Visual reading progress indicator |
 | ⌨️ **Keyboard Shortcuts** | Arrow keys for navigation, +/- for zoom |
-| 📥 **Export Notes** | Download annotations as text file |
-| 📴 **Offline Support** | Cached PDFs for offline viewing |
-| 👥 **Member Management** | View participants, transfer presenter |
+| 📴 **Offline Support** | IndexedDB caching for offline PDF viewing |
+| 👥 **Member Management** | View participants, transfer presenter role |
 
 ---
 
-## Tech Stack
+## 🏗️ Architecture
 
-| Category | Technology | Why We Use It |
-|----------|------------|---------------|
-| **Frontend** | React 18 + TypeScript | Type-safe, component-based UI |
-| **Build Tool** | Vite | Fast HMR, optimized builds |
-| **Styling** | Tailwind CSS + shadcn/ui | Rapid UI development |
-| **Backend** | Supabase | Auth, Database, Realtime, Storage |
-| **PDF Rendering** | react-pdf | Full PDF.js integration |
-| **Voice Chat** | WebRTC | Peer-to-peer audio |
-| **State** | TanStack Query | Server state management |
-| **Routing** | React Router v6 | Client-side routing |
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                     CLIENT (Browser)                            │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│   ┌──────────────┐  ┌───────────────┐  ┌──────────────────┐    │
+│   │   React UI   │  │  React Query  │  │   WebRTC Audio   │    │
+│   │  (Tailwind)  │  │   (Cache)     │  │  (Peer-to-Peer)  │    │
+│   └──────┬───────┘  └───────┬───────┘  └────────┬─────────┘    │
+│          │                  │                    │              │
+│          └──────────────────┼────────────────────┘              │
+│                             │                                   │
+│                    ┌────────▼────────┐                          │
+│                    │ Supabase Client │                          │
+│                    └────────┬────────┘                          │
+│                             │                                   │
+└─────────────────────────────┼───────────────────────────────────┘
+                              │ HTTPS / WSS
+                              ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                    SUPABASE BACKEND                             │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│   ┌────────────┐  ┌────────────┐  ┌────────────┐  ┌──────────┐ │
+│   │    Auth    │  │ PostgreSQL │  │  Realtime  │  │ Storage  │ │
+│   │            │  │            │  │            │  │  (PDFs)  │ │
+│   │ • Sign up  │  │ • profiles │  │ • Broadcast│  │          │ │
+│   │ • Sign in  │  │ • rooms    │  │ • DB sync  │  │ • Upload │ │
+│   │ • Sessions │  │ • members  │  │ • Presence │  │ • Public │ │
+│   │            │  │ • messages │  │            │  │          │ │
+│   └────────────┘  └────────────┘  └────────────┘  └──────────┘ │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘
+```
 
 ---
 
-## Environment Setup
+## 🚀 How to Run
+
+### Prerequisites
+
+- **Node.js** (v18 or higher)
+- **npm** (comes with Node.js)
+- **Supabase Account** (free tier at https://supabase.com)
+
+### Quick Start
+
+1. **Clone this repository:**
+   ```bash
+   git clone https://github.com/ayatnourhachmi/read-together.git
+   cd read-together
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+3. **Set up environment variables:**
+   ```bash
+   cp .env.example .env
+   # Edit .env with your Supabase credentials
+   ```
+
+4. **Start the development server:**
+   ```bash
+   npm run dev
+   ```
+
+5. **Open in browser:**
+   
+   Go to [http://localhost:8080](http://localhost:8080)
+
+---
+
+## 🔧 Environment Setup
 
 ### Step 1: Create a Supabase Project
 
@@ -294,7 +362,7 @@ USING (bucket_id = 'pdfs');
 
 ---
 
-## Project Structure
+## 📁 Project Structure
 
 ```
 read-together/
@@ -312,9 +380,9 @@ read-together/
 │   │
 │   ├── pages/
 │   │   ├── Index.tsx        # Landing page
-│   │   ├── Auth.tsx         # Login/Signup (400 lines)
-│   │   ├── Dashboard.tsx    # Room list, join rooms (500 lines)
-│   │   ├── CreateRoom.tsx   # Create new room (300 lines)
+│   │   ├── Auth.tsx         # Login/Signup
+│   │   ├── Dashboard.tsx    # Room list, join rooms
+│   │   ├── CreateRoom.tsx   # Create new room
 │   │   ├── ReadingRoom.tsx  # Main app - PDF + chat (1500+ lines)
 │   │   └── NotFound.tsx     # 404 page
 │   │
@@ -342,253 +410,111 @@ read-together/
 
 ---
 
-## Contributing Guide
+## 🔄 How It Works
 
-### Prerequisites
+### 1. Create or Join a Room
+Sign up/login, then create a new reading room or enter an invite code to join an existing one.
 
-- Node.js 18+ ([download](https://nodejs.org))
-- Git
-- Supabase account (free tier works)
-- Code editor (VS Code recommended)
+### 2. Upload a PDF
+The room creator uploads a PDF document. It's stored in Supabase Storage and shared with all participants.
 
-### Development Workflow
+### 3. Synchronized Reading
+The **presenter** controls the page navigation. All participants see the same page in real-time via Supabase Broadcast.
 
-```bash
-# 1. Fork the repo on GitHub
+### 4. Collaborate
+- **Chat**: Send messages to discuss the content
+- **Voice**: Start a voice call with WebRTC
+- **Annotate**: Add notes to specific pages
+- **Export**: Download all annotations as a text file
 
-# 2. Clone your fork
-git clone https://github.com/ayatnourhachmi/read-together.git
-cd read-together
+---
 
-# 3. Install dependencies
-npm install
+## 🔐 Security Notes
 
-# 4. Set up environment (see above)
-cp .env.example .env
-# Edit .env with your Supabase credentials
+> ⚠️ **Important**: Never commit your `.env` file with real API keys!
 
-# 5. Start development server
-npm run dev
+- API keys are stored only in environment variables
+- The `.env` file is included in `.gitignore`
+- Supabase Row Level Security (RLS) protects all data
+- Users can only access rooms they've joined
+- WebRTC voice chat is peer-to-peer (no server recording)
 
-# 6. Create a feature branch
-git checkout -b feature/your-feature-name
+---
 
-# 7. Make your changes...
+## 🛣️ Roadmap & Future Perspectives
 
-# 8. Test your changes
-npm run lint
-npm test
+### Short-term Improvements
+- [ ] **Text Highlighting** - Highlight and share specific passages
+- [ ] **Page Bookmarks** - Mark important pages for quick access
+- [ ] **Dark Mode** - Theme toggle for comfortable reading
+- [ ] **PDF Text Search** - Find text within documents
+- [ ] **Mobile App** - React Native version
 
-# 9. Commit and push
-git add .
-git commit -m "feat: add your feature description"
-git push origin feature/your-feature-name
+### Medium-term Features
+- [ ] **Video Chat** - Add video alongside voice
+- [ ] **Screen Drawing** - Draw annotations on PDF pages
+- [ ] **Reading Analytics** - Track time spent, pages read
+- [ ] **Room Templates** - Pre-configured room settings
+- [ ] **Multiple PDFs** - Support multiple documents per room
 
-# 10. Open a Pull Request on GitHub
-```
+### Long-term Vision
+- [ ] **AI Summarization** - Generate chapter summaries
+- [ ] **Translation** - Real-time document translation
+- [ ] **Public Rooms** - Discover and join public reading sessions
+- [ ] **Integration** - Connect with Kindle, Google Books
+- [ ] **Teacher Tools** - Classroom management features
+
+---
+
+## 🧰 Tech Stack
+
+| Layer | Technology |
+|-------|------------|
+| **Frontend** | React 18, TypeScript, Tailwind CSS |
+| **Build Tool** | Vite 6 |
+| **UI Components** | shadcn/ui, Lucide Icons |
+| **Backend** | Supabase (Auth, PostgreSQL, Realtime, Storage) |
+| **PDF Rendering** | react-pdf (PDF.js) |
+| **Voice Chat** | WebRTC (peer-to-peer) |
+| **State Management** | TanStack Query |
+| **Routing** | React Router v6 |
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
 ### Code Style
 
 - **TypeScript**: All new code must be typed
 - **Components**: Functional components with hooks
 - **Styling**: Tailwind CSS classes (no inline styles)
-- **Naming**: PascalCase for components, camelCase for functions/variables
-
-### Where to Add Features
-
-| What You Want to Do | Where to Look |
-|---------------------|---------------|
-| Add new UI component | `src/components/ui/` |
-| Modify authentication | `src/hooks/useAuth.tsx` |
-| Change PDF viewer | `src/pages/ReadingRoom.tsx` (lines 700-850) |
-| Update chat | `src/pages/ReadingRoom.tsx` (lines 1480-1550) |
-| Add voice features | `src/pages/ReadingRoom.tsx` (lines 700-900) |
-| Modify room creation | `src/pages/CreateRoom.tsx` |
-| Update dashboard | `src/pages/Dashboard.tsx` |
-| Change landing page | `src/components/landing/` |
-| Add new database table | `supabase/migrations/` |
-| Update global styles | `src/index.css` |
-
-### Keyboard Shortcuts Reference
-
-| Shortcut | Action | Code Location |
-|----------|--------|---------------|
-| `←` / `↑` | Previous page | ReadingRoom.tsx:520-540 |
-| `→` / `↓` | Next page | ReadingRoom.tsx:520-540 |
-| `+` / `=` | Zoom in | ReadingRoom.tsx:520-540 |
-| `-` | Zoom out | ReadingRoom.tsx:520-540 |
-| `0` | Reset zoom | ReadingRoom.tsx:520-540 |
+- **Naming**: PascalCase for components, camelCase for functions
 
 ---
 
-## Deployment
+## 📄 License
 
-### Option 1: Vercel (Recommended - Free)
-
-1. Push code to GitHub
-2. Go to [vercel.com](https://vercel.com) → Import project
-3. Add environment variables:
-   - `VITE_SUPABASE_URL`
-   - `VITE_SUPABASE_PUBLISHABLE_KEY`
-4. Deploy!
-
-**Or use CLI:**
-```bash
-npm i -g vercel
-vercel
-```
-
-### Option 2: Netlify (Free)
-
-1. Go to [netlify.com](https://netlify.com)
-2. Connect GitHub repo
-3. Build settings:
-   - Build command: `npm run build`
-   - Publish directory: `dist`
-4. Add environment variables
-5. Deploy
-
-### Option 3: Cloudflare Pages (Free - Unlimited bandwidth)
-
-1. Go to [pages.cloudflare.com](https://pages.cloudflare.com)
-2. Connect GitHub
-3. Framework preset: Vite
-4. Add environment variables
-5. Deploy
-
-### Environment Variables for Production
-
-Set these in your hosting platform:
-
-```
-VITE_SUPABASE_URL=https://your-project.supabase.co
-VITE_SUPABASE_PUBLISHABLE_KEY=eyJhbGciOiJIUzI1NiIs...
-```
+This project is open source and available under the [MIT License](LICENSE).
 
 ---
 
-## Troubleshooting
+## 👩‍💻 Author
 
-### Common Issues
+**Ayat Nour Hachmi**
 
-<details>
-<summary><strong>❌ "Supabase not connecting"</strong></summary>
-
-1. Check `.env` file exists and has correct values
-2. Verify no spaces around `=` in `.env`
-3. Restart dev server after changing `.env`
-4. Check Supabase Dashboard → Settings → API for correct URL/key
-
-</details>
-
-<details>
-<summary><strong>❌ "PDF not loading"</strong></summary>
-
-1. Check browser console for CORS errors
-2. Verify `pdfs` bucket exists and is public
-3. Check storage policies are set up
-4. Try a different PDF file
-
-</details>
-
-<details>
-<summary><strong>❌ "Realtime not working"</strong></summary>
-
-1. Check tables are added to realtime publication:
-   ```sql
-   ALTER PUBLICATION supabase_realtime ADD TABLE your_table;
-   ```
-2. Verify RLS policies allow SELECT
-3. Check browser console for WebSocket errors
-
-</details>
-
-<details>
-<summary><strong>❌ "Voice chat not connecting"</strong></summary>
-
-1. Allow microphone permission in browser
-2. Check for firewall blocking WebRTC
-3. Try on localhost (WebRTC requires HTTPS in production)
-4. Check browser console for ICE connection errors
-
-</details>
-
-<details>
-<summary><strong>❌ "Build failing on deployment"</strong></summary>
-
-1. Run `npm run build` locally first
-2. Check for TypeScript errors: `npx tsc --noEmit`
-3. Verify all environment variables are set in hosting platform
-4. Check that Node.js version is 18+
-
-</details>
-
-### Getting Help
-
-- 📝 [Open an Issue](https://github.com/ayatnourhachmi/read-together/issues)
-- 💬 [Discussions](https://github.com/ayatnourhachmi/read-together/discussions)
-- 📚 [Supabase Docs](https://supabase.com/docs)
-- 📚 [React PDF Docs](https://github.com/wojtekmaj/react-pdf)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/ayat-nour/)
 
 ---
 
-## Available Scripts
-
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Start dev server at localhost:8080 |
-| `npm run build` | Build for production |
-| `npm run preview` | Preview production build |
-| `npm run lint` | Run ESLint |
-| `npm test` | Run tests with Vitest |
-
----
-
-## Architecture Diagram
-
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                     CLIENT (Browser)                            │
-├─────────────────────────────────────────────────────────────────┤
-│                                                                 │
-│   ┌──────────────┐  ┌───────────────┐  ┌──────────────────┐    │
-│   │   React UI   │  │  React Query  │  │   WebRTC Audio   │    │
-│   │  (Tailwind)  │  │   (Cache)     │  │  (Peer-to-Peer)  │    │
-│   └──────┬───────┘  └───────┬───────┘  └────────┬─────────┘    │
-│          │                  │                    │              │
-│          └──────────────────┼────────────────────┘              │
-│                             │                                   │
-│                    ┌────────▼────────┐                          │
-│                    │ Supabase Client │                          │
-│                    └────────┬────────┘                          │
-│                             │                                   │
-└─────────────────────────────┼───────────────────────────────────┘
-                              │ HTTPS / WSS
-                              ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                    SUPABASE BACKEND                             │
-├─────────────────────────────────────────────────────────────────┤
-│                                                                 │
-│   ┌────────────┐  ┌────────────┐  ┌────────────┐  ┌──────────┐ │
-│   │    Auth    │  │ PostgreSQL │  │  Realtime  │  │ Storage  │ │
-│   │            │  │            │  │            │  │  (PDFs)  │ │
-│   │ • Sign up  │  │ • profiles │  │ • Broadcast│  │          │ │
-│   │ • Sign in  │  │ • rooms    │  │ • DB sync  │  │ • Upload │ │
-│   │ • Sessions │  │ • members  │  │ • Presence │  │ • Public │ │
-│   │            │  │ • messages │  │            │  │          │ │
-│   └────────────┘  └────────────┘  └────────────┘  └──────────┘ │
-│                                                                 │
-└─────────────────────────────────────────────────────────────────┘
-```
-
----
-
-## License
-
-MIT License - See [LICENSE](LICENSE) for details.
-
----
-
-<p align="center">
-  Made with ❤️ by contributors like you
-</p>
+<div align="center">
+  <p>⭐ If you found this project helpful, please give it a star!</p>
+  <p>Made with ❤️ for readers everywhere</p>
+</div>
