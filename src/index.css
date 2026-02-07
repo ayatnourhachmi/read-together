@@ -1,0 +1,236 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ReadTogether Design System
+   Premium minimalist reading experience with cherry red accents
+*/
+
+@layer base {
+  :root {
+    /* Core Palette - Luxury Minimalist */
+    --background: 0 0% 100%;
+    --background-soft: 0 0% 98%;
+    --foreground: 0 0% 12%;
+    
+    /* Cherry Red Primary */
+    --primary: 351 70% 36%;
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: 354 66% 53%;
+    
+    /* Subtle accents */
+    --secondary: 351 20% 96%;
+    --secondary-foreground: 351 70% 36%;
+    
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+    
+    --accent: 354 66% 53%;
+    --accent-foreground: 0 0% 100%;
+    
+    /* UI Elements */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 12%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 12%;
+    
+    --border: 0 0% 92%;
+    --input: 0 0% 92%;
+    --ring: 351 70% 36%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Radius - Refined corners */
+    --radius: 0.625rem;
+    
+    /* Sidebar */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 0 0% 25%;
+    --sidebar-primary: 351 70% 36%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 351 15% 95%;
+    --sidebar-accent-foreground: 351 70% 36%;
+    --sidebar-border: 0 0% 92%;
+    --sidebar-ring: 351 70% 36%;
+    
+    /* Custom Design Tokens */
+    --gradient-hero: linear-gradient(135deg, hsl(351 70% 36%) 0%, hsl(354 66% 53%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(0 0% 98%) 100%);
+    --shadow-elegant: 0 4px 24px -4px hsl(0 0% 0% / 0.08);
+    --shadow-card: 0 1px 3px hsl(0 0% 0% / 0.04), 0 8px 24px -8px hsl(0 0% 0% / 0.06);
+    --shadow-button: 0 2px 8px -2px hsl(351 70% 36% / 0.3);
+    --shadow-hover: 0 8px 32px -8px hsl(351 70% 36% / 0.25);
+  }
+
+  .dark {
+    --background: 0 0% 6%;
+    --background-soft: 0 0% 8%;
+    --foreground: 0 0% 96%;
+    
+    --primary: 354 66% 53%;
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: 351 70% 36%;
+    
+    --secondary: 351 20% 15%;
+    --secondary-foreground: 354 66% 70%;
+    
+    --muted: 0 0% 14%;
+    --muted-foreground: 0 0% 60%;
+    
+    --accent: 354 66% 53%;
+    --accent-foreground: 0 0% 100%;
+    
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 96%;
+    
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 96%;
+    
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 354 66% 53%;
+    
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --sidebar-background: 0 0% 8%;
+    --sidebar-foreground: 0 0% 80%;
+    --sidebar-primary: 354 66% 53%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 351 20% 15%;
+    --sidebar-accent-foreground: 354 66% 70%;
+    --sidebar-border: 0 0% 18%;
+    --sidebar-ring: 354 66% 53%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  /* Editorial Typography */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', Georgia, serif;
+    @apply tracking-tight;
+  }
+  
+  /* Focus styles */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+@layer components {
+  /* Hero gradient text */
+  .text-gradient {
+    background: var(--gradient-hero);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Premium card styling */
+  .card-premium {
+    @apply bg-card rounded-xl border border-border;
+    box-shadow: var(--shadow-card);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+  
+  .card-premium:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
+  }
+  
+  /* Elegant button glow */
+  .btn-glow {
+    box-shadow: var(--shadow-button);
+    transition: box-shadow 0.3s ease, transform 0.2s ease;
+  }
+  
+  .btn-glow:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-1px);
+  }
+  
+  /* Glass effect */
+  .glass {
+    @apply bg-background/80 backdrop-blur-md border border-border/50;
+  }
+  
+  /* Smooth page transitions */
+  .page-transition {
+    animation: fadeIn 0.4s ease-out;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Hover underline animation */
+  .hover-underline {
+    position: relative;
+  }
+  
+  .hover-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: hsl(var(--primary));
+    transition: width 0.3s ease;
+  }
+  
+  .hover-underline:hover::after {
+    width: 100%;
+  }
+}
+
+@layer utilities {
+  /* Reading-optimized line height */
+  .leading-reading {
+    line-height: 1.75;
+  }
+  
+  /* Generous spacing for luxury feel */
+  .space-luxury {
+    @apply py-20 md:py-28 lg:py-36;
+  }
+  
+  /* Container with max-width for reading */
+  .container-reading {
+    @apply max-w-3xl mx-auto px-6;
+  }
+  
+  /* Hide scrollbar but keep functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
